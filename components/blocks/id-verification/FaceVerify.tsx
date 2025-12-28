@@ -14,7 +14,7 @@ interface FaceVerifyProps {
 
 const FaceVerify = ({ onBack, onNext, onClose }: FaceVerifyProps) => {
   return (
-    <div className="py-20">
+    <div className="py-8 md:py-16">
       <Breadcrumb
         className="sm:justify-center md:mb-10"
         items={[

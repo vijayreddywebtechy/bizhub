@@ -24,7 +24,7 @@ function AccountApplication({ onBack, onNext }: AccountApplicationProps) {
   };
 
   return (
-    <div className="py-20">
+    <div className="py-8 md:py-16">
       <div className="bg-background rounded-xl border border-neutral-200 px-4 py-8 sm:px-6 md:py-16">
         <div className="max-w-[976px] mx-auto">
           <div className="mb-6">
