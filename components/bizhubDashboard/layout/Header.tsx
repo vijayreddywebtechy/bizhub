@@ -93,7 +93,7 @@ export default function Header({
         </div>
 
         {/* Profile Section */}
-        <div className="relative">
+        <div id="tour-profile-section" className="relative">
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
             className="flex items-center gap-1 p-1.5 lg:p-2 rounded-lg hover:bg-primary/10 transition-colors"

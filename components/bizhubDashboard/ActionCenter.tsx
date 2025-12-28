@@ -65,7 +65,7 @@ function ActionCenter({
   const totalCount = items.length;
 
   return (
-    <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-6 shadow">
+    <div id="tour-action-center" className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-6 shadow">
       <h4 className="text-sm sm:text-base lg:text-lg font-medium text-neutral-900 mb-2 sm:mb-3">
         Action Center{" "}
         {totalCount > 0 && (

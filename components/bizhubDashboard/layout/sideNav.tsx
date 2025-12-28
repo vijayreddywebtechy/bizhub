@@ -206,6 +206,7 @@ export default function SideNav({ isCollapsed = false, onToggleCollapse }: SideN
 
       {/* Desktop Sidebar */}
       <aside
+        id="tour-sidenav-menu"
         className={`
           hidden lg:flex flex-col h-screen bg-white border-r border-gray-200 transition-all duration-300
           ${isCollapsed ? 'w-20' : 'w-20'}

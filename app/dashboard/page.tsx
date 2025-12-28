@@ -4,6 +4,7 @@ import BusinessOffers from "@/components/bizhubDashboard/BusinessOffers";
 import HistoryAndStatementTable from "@/components/blocks/HistoryAndStatementTable";
 import BalanceCard from "@/components/cards/BalanceCard";
 import { Button } from "@/components/ui/button";
+import DashboardTour from "@/components/bizhubDashboard/DashboardTour";
 
 export default function DashboardPage() {
   // Sample account data
@@ -41,23 +42,26 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-6 md:space-y-8 lg:space-y-11">
-      {/* Welcome Section + Action Center */}
-      <div className="flex flex-col lg:flex-row bg-gradient-to-tr from-primary-deep to-primary px-4 sm:px-6 xl:px-14 py-6 md:py-8 gap-y-4">
-        <div className="flex-1 w-full lg:w-[65%] xl:w-[70%]">
-          <WelcomeSection
-            businessName="ABC plumbing (PTY) Ltd"
-            lastLogin="Last login dd/mm/yyyy, hh:mm"
-          />
-        </div>
-        <div className="w-full lg:w-[35%] xl:w-[30%] relative">
-          <div className="lg:absolute lg:top-0 lg:right-0 z-10 w-full lg:w-[280px] xl:w-[308px]">
-            <ActionCenter />
+    <>
+      <DashboardTour />
+    <div id="tour-dashboard">
+      <div className="space-y-6 md:space-y-8 lg:space-y-11">
+        {/* Welcome Section + Action Center */}
+        <div className="flex flex-col lg:flex-row bg-gradient-to-tr from-primary-deep to-primary px-4 sm:px-6 xl:px-14 py-6 md:py-8 gap-y-4">
+          <div className="flex-1 w-full lg:w-[65%] xl:w-[70%]">
+            <WelcomeSection
+              businessName="ABC plumbing (PTY) Ltd"
+              lastLogin="Last login dd/mm/yyyy, hh:mm"
+            />
+          </div>
+          <div className="w-full lg:w-[35%] xl:w-[30%] relative">
+            <div className="lg:absolute lg:top-0 lg:right-0 z-10 w-full lg:w-[280px] xl:w-[308px]">
+              <ActionCenter />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Content Area */}
+        {/* Main Content Area */}
       <div className="px-4 sm:px-6 md:px-8 lg:px-14">
         <div className="w-full lg:w-[65%] xl:w-[70%] space-y-6 md:space-y-8 lg:space-y-10">
 
@@ -95,5 +99,7 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+    </div>
+    </>
   );
 }
