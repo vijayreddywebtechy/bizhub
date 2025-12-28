@@ -1,66 +1,98 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useState } from "react";
+import MainLayout from "@/components/layout/MainLayout";
+import SelectSuit from "@/components/blocks/SelectSuit";
+import IdentityVerification from "@/components/blocks/id-verification/IdentityVerification";
+import OtpVerification from "@/components/blocks/id-verification/OtpVerification";
+import FaceVerify from "@/components/blocks/id-verification/FaceVerify";
+import AccountApplication from "@/components/blocks/id-verification/AccountApplication";
+import Entitlements from "@/components/blocks/id-verification/Entitlements";
+import DocumentsRequired from "@/components/blocks/id-verification/DocumentsRequired";
+
+type Step = 
+  | "select-suit"
+  | "identity-verification"
+  | "otp-verification"
+  | "face-verify"
+  | "account-application"
+  | "entitlements"
+  | "documents-required";
 
 export default function Home() {
+  const [currentStep, setCurrentStep] = useState<Step>("select-suit");
+
+  const goToStep = (step: Step) => setCurrentStep(step);
+
+  const renderStep = () => {
+    switch (currentStep) {
+      case "select-suit":
+        return (
+          <SelectSuit
+            onRegister={() => goToStep("identity-verification")}
+          />
+        );
+      case "identity-verification":
+        return (
+          <IdentityVerification
+            onBack={() => goToStep("select-suit")}
+            onNext={() => goToStep("otp-verification")}
+          />
+        );
+      case "otp-verification":
+        return (
+          <OtpVerification
+            onBack={() => goToStep("identity-verification")}
+            onNext={() => goToStep("face-verify")}
+          />
+        );
+      case "face-verify":
+        return (
+          <FaceVerify
+            onBack={() => goToStep("otp-verification")}
+            onNext={() => goToStep("account-application")}
+            onClose={() => goToStep("select-suit")}
+          />
+        );
+      case "account-application":
+        return (
+          <AccountApplication
+            onBack={() => goToStep("face-verify")}
+            onNext={() => goToStep("entitlements")}
+          />
+        );
+      case "entitlements":
+        return (
+          <Entitlements
+            onBack={() => goToStep("account-application")}
+            onNext={() => goToStep("documents-required")}
+          />
+        );
+      case "documents-required":
+        return (
+          <DocumentsRequired
+            onBack={() => goToStep("entitlements")}
+            onNext={() => {
+              // Final step - could redirect to dashboard or show success
+              console.log("Registration complete!");
+            }}
+            onSkip={() => {
+              console.log("Skipped documents");
+            }}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <MainLayout>
+      <div className="bg-neutral-100">
+        <div className="page-container">
+          {renderStep()}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </MainLayout>
   );
 }
